@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyen Phuong Quynh Vu — PhD Researcher in Embedded AI</title>
+  <meta name="description" content="PhD researcher at Mid Sweden University working on continual learning for low-power embedded systems. 11 publications at IEEE and ACM." />
+  <meta name="author" content="Nguyen Phuong Quynh Vu" />
+  <meta name="keywords" content="continual learning, embedded AI, edge computing, TinyML, human activity recognition, PhD researcher, Mid Sweden University" />
+  <meta property="og:title" content="Nguyen Phuong Quynh Vu — PhD Researcher" />
+  <meta property="og:description" content="Researching continual learning for low-power embedded systems at Mid Sweden University." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nguyen Phuong Quynh Vu — PhD Researcher" />
+  <meta name="twitter:description" content="Researching continual learning for low-power embedded systems at Mid Sweden University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:        #ffffff;
+      --parchment:    #faf7f4;
+      --beige:        #f2ece3;
+      --beige-mid:    #e8ddd0;
+      --beige-deep:   #d4c5b0;
+      --rose:         #e8a0a0;
+      --rose-light:   #f9eded;
+      --rose-mid:     #f0d0d0;
+      --rose-deep:    #c47070;
+      --blush:        #fdf0f0;
+      --ink:          #2c2420;
+      --ink-soft:     #5c4e48;
+      --ink-muted:    #9a8880;
+      --ink-faint:    #c4b5ae;
+      --border:       #ede4da;
+      --border-soft:  #f4ede6;
+      --font-serif:   'Cormorant Garamond', Georgia, serif;
+      --font-sans:    'DM Sans', system-ui, sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --shadow-sm:    0 1px 4px rgba(100,70,60,0.07);
+      --shadow-md:    0 6px 20px rgba(100,70,60,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--parchment);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250, 247, 244, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .nav-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--rose-mid);
+      border: 1.5px solid var(--rose);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 500; color: var(--rose-deep);
+      font-family: var(--font-sans);
+    }
+    .nav-name { font-weight: 500; font-size: 0.92rem; color: var(--ink); letter-spacing: 0.01em; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink-muted);
+      font-size: 0.84rem; font-weight: 400;
+      padding: 0.4rem 0.9rem; border-radius: 20px;
+      transition: all 0.18s;
+    }
+    .nav-links a:hover { background: var(--beige); color: var(--ink); }
+    .nav-links a.active { background: var(--rose-light); color: var(--rose-deep); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 5.5rem 0; }
+
+    .label {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.66rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--rose-deep); background: var(--rose-light);
+      padding: 0.25rem 0.7rem; border-radius: 20px;
+      margin-bottom: 1.25rem; border: 1px solid var(--rose-mid);
+    }
+    .label::before { content: '✦'; font-size: 0.55rem; }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 300; line-height: 1.08;
+      letter-spacing: -0.01em; color: var(--ink);
+    }
+    h1 em { font-style: italic; color: var(--rose-deep); font-weight: 300; }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 2.4rem; font-weight: 300;
+      letter-spacing: -0.01em; color: var(--ink);
+      margin-bottom: 2.25rem;
+    }
+    h3 { font-size: 0.93rem; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
+    p { color: var(--ink-soft); line-height: 1.8; }
+    p + p { margin-top: 0.9rem; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 62px; position: relative; overflow: hidden;
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 4rem; align-items: center;
+    }
+    .hero-photo-wrap {
+      position: relative; flex-shrink: 0;
+    }
+    .hero-photo {
+      width: 220px; height: 270px;
+      object-fit: cover; object-position: center top;
+      border-radius: 120px 120px 80px 80px;
+      border: 3px solid var(--rose-mid);
+      box-shadow: 0 8px 32px rgba(180,100,100,0.13);
+      display: block;
+    }
+    .hero-photo-ring {
+      position: absolute; inset: -8px;
+      border-radius: 130px 130px 90px 90px;
+      border: 1.5px dashed var(--rose-mid);
+      opacity: 0.5; pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-photo-wrap { display: flex; justify-content: center; order: -1; }
+      .hero-photo { width: 160px; height: 200px; }
+    }
+    .hero-blob {
+      position: absolute; pointer-events: none;
+      border-radius: 50%;
+    }
+    .blob-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(232,160,160,0.18) 0%, transparent 70%);
+      top: -80px; right: -100px;
+    }
+    .blob-2 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(212,197,176,0.22) 0%, transparent 70%);
+      bottom: 50px; right: 200px;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-role {
+      font-family: var(--font-mono); font-size: 0.75rem;
+      color: var(--ink-muted); letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--ink-soft);
+      max-width: 500px; margin: 1.5rem 0 2.5rem; line-height: 1.82;
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 2.5rem; }
+    .chip {
+      font-size: 0.76rem; font-weight: 400;
+      padding: 0.3rem 0.85rem; border-radius: 20px;
+      transition: all 0.18s;
+    }
+    .chip-beige { background: var(--beige); color: var(--ink-soft); border: 1px solid var(--beige-mid); }
+    .chip-rose  { background: var(--rose-light); color: var(--rose-deep); border: 1px solid var(--rose-mid); }
+    .hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.7rem 1.5rem;
+      font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500;
+      text-decoration: none; border-radius: 24px;
+      transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-dark {
+      background: var(--ink); color: var(--parchment);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-dark:hover { background: var(--ink-soft); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--beige); border-color: var(--beige-mid); transform: translateY(-1px); }
+    .btn-rose {
+      background: var(--rose-mid); color: var(--rose-deep);
+      border: 1px solid var(--rose);
+    }
+    .btn-rose:hover { background: var(--rose); color: white; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border-soft); }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 4rem; align-items: start; }
+    @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .skill-group { margin-bottom: 1.4rem; }
+    .skill-group-label {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--ink-faint); margin-bottom: 0.55rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.69rem;
+      padding: 0.25rem 0.65rem; border-radius: 4px;
+      background: var(--white); color: var(--ink-soft);
+      border: 1px solid var(--border);
+    }
+    .tag.warm { background: var(--beige); border-color: var(--beige-mid); color: var(--ink-soft); }
+    .tag.rose { background: var(--rose-light); border-color: var(--rose-mid); color: var(--rose-deep); }
+
+    /* ── AWARD ── */
+    .award-card {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: linear-gradient(135deg, #fff8f0, #fdf2f2);
+      border: 1px solid var(--rose-mid); border-radius: 12px;
+      padding: 1.25rem 1.5rem; margin-bottom: 2.5rem;
+    }
+    .award-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .award-title { font-weight: 500; font-size: 0.9rem; color: var(--ink); }
+    .award-desc { font-size: 0.81rem; color: var(--ink-muted); margin-top: 0.2rem; line-height: 1.6; }
+
+    /* ── TIMELINE ── */
+    .timeline { margin-top: 2.5rem; }
+    .timeline-item {
+      display: grid; grid-template-columns: 95px 1fr;
+      gap: 1.25rem; padding-bottom: 2.25rem; position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content: ''; position: absolute;
+      left: 95px; top: 22px; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, var(--beige-mid), transparent);
+    }
+    .timeline-year {
+      font-family: var(--font-mono); font-size: 0.66rem;
+      color: var(--ink-faint); line-height: 1.5;
+      padding-top: 2px; text-align: right; padding-right: 1.25rem;
+    }
+    .timeline-dot {
+      position: absolute; left: 91px; top: 5px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--rose); border: 2px solid var(--parchment);
+      box-shadow: 0 0 0 2px var(--rose-mid);
+    }
+    .timeline-place { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.15rem; }
+    .timeline-desc { font-size: 0.81rem; color: var(--ink-muted); margin-top: 0.4rem; line-height: 1.65; }
+
+    /* ── BLOG ── */
+    .posts { display: flex; flex-direction: column; }
+    .post-card {
+      display: grid; grid-template-columns: 75px 1fr;
+      gap: 1.5rem; padding: 1.7rem 0;
+      border-bottom: 1px solid var(--border-soft);
+      text-decoration: none; color: inherit;
+      transition: all 0.2s; border-radius: 10px;
+    }
+    .post-card:first-child { border-top: 1px solid var(--border-soft); }
+    .post-card:hover {
+      background: var(--white);
+      margin: 0 -1.25rem; padding: 1.7rem 1.25rem;
+      border-color: transparent;
+      box-shadow: var(--shadow-sm);
+    }
+    .post-date {
+      font-family: var(--font-mono); font-size: 0.66rem;
+      color: var(--ink-faint); line-height: 1.55; padding-top: 3px;
+    }
+    .post-title { font-weight: 500; font-size: 0.96rem; color: var(--ink); margin-bottom: 0.35rem; transition: color 0.18s; }
+    .post-card:hover .post-title { color: var(--rose-deep); }
+    .post-excerpt { font-size: 0.84rem; color: var(--ink-muted); line-height: 1.65; }
+    .post-tag {
+      display: inline-block; margin-top: 0.5rem;
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500;
+      padding: 0.2rem 0.6rem; border-radius: 20px;
+    }
+    .pt-research { background: var(--rose-light); color: var(--rose-deep); border: 1px solid var(--rose-mid); }
+    .pt-tutorial  { background: var(--beige); color: var(--ink-soft); border: 1px solid var(--beige-mid); }
+    .pt-thoughts  { background: var(--white); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .projects-grid { grid-template-columns: 1fr; } }
+    .project-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      text-decoration: none; color: inherit;
+      transition: all 0.22s; display: block;
+      box-shadow: var(--shadow-sm);
+    }
+    .project-card:hover {
+      border-color: var(--rose-mid);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .project-badge {
+      display: inline-block; font-family: var(--font-mono);
+      font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em;
+      padding: 0.2rem 0.6rem; border-radius: 20px; margin-bottom: 0.9rem;
+    }
+    .badge-current { background: var(--rose-light); color: var(--rose-deep); border: 1px solid var(--rose-mid); }
+    .badge-pub     { background: #fff8ec; color: #b07820; border: 1px solid #f5dfa0; }
+    .badge-past    { background: var(--beige); color: var(--ink-soft); border: 1px solid var(--beige-mid); }
+    .project-desc { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.65; margin-top: 0.4rem; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+    .project-meta span {
+      font-family: var(--font-mono); font-size: 0.64rem;
+      color: var(--ink-faint); background: var(--parchment);
+      padding: 0.15rem 0.5rem; border-radius: 3px; border: 1px solid var(--border);
+    }
+
+    /* ── PUBLICATIONS ── */
+    .pub-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .pub-item {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.1rem 1.25rem;
+      border-left: 3px solid var(--rose-mid);
+    }
+    .pub-item:hover { border-left-color: var(--rose); }
+    .pub-title { font-size: 0.9rem; font-weight: 500; color: var(--ink); line-height: 1.5; }
+    .pub-venue { font-size: 0.76rem; color: var(--ink-muted); margin-top: 0.3rem; font-family: var(--font-mono); line-height: 1.55; }
+    .pub-year {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.64rem;
+      background: var(--rose-light); color: var(--rose-deep);
+      padding: 0.12rem 0.5rem; border-radius: 3px; margin-right: 0.4rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 2.25rem; }
+    @media (max-width: 540px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-card {
+      display: flex; align-items: center; gap: 0.9rem;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.25rem;
+      text-decoration: none; color: inherit;
+      transition: all 0.2s; box-shadow: var(--shadow-sm);
+    }
+    .contact-card:hover { border-color: var(--rose-mid); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .c-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .c-email   { background: #fce8ea; }
+    .c-phone   { background: var(--beige); }
+    .c-uni     { background: var(--rose-light); }
+    .c-github  { background: var(--beige); }
+    .contact-label { font-family: var(--font-mono); font-size: 0.64rem; color: var(--ink-faint); margin-bottom: 0.1rem; }
+    .contact-value { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+
+    .ref-card {
+      margin-top: 2rem; padding: 1.25rem 1.5rem;
+      background: var(--beige); border: 1px solid var(--beige-mid);
+      border-radius: 12px;
+    }
+    .ref-label { font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 0.5rem; }
+    .ref-name { font-weight: 500; font-size: 0.9rem; color: var(--ink); }
+    .ref-title { font-size: 0.81rem; color: var(--ink-muted); margin-top: 0.2rem; }
+    .ref-email { font-family: var(--font-mono); font-size: 0.78rem; color: var(--rose-deep); text-decoration: none; margin-top: 0.35rem; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2rem; text-align: center;
+      font-family: var(--font-mono); font-size: 0.68rem;
+      color: var(--ink-faint);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-content > * { animation: fadeUp 0.7s cubic-bezier(.22,.68,0,1.2) both; }
+    .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.15s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.28s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+    .hero-content > *:nth-child(5) { animation-delay: 0.52s; }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links a { padding: 0.35rem 0.6rem; font-size: 0.78rem; }
+      .container { padding: 0 1.25rem; }
+      section { padding: 3.5rem 0; }
+      .timeline-item { grid-template-columns: 72px 1fr; gap: 0.75rem; }
+      h1 { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#home" class="nav-brand">
+      <div class="nav-avatar">QV</div>
+      <span class="nav-name">Quynh Vu</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Research</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="container">
+    <section id="home">
+      <div class="hero-blob blob-1"></div>
+      <div class="hero-blob blob-2"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-role">PhD Student · Mid Sweden University · Sundsvall, Sweden</p>
+          <h1>Nguyen Phuong<br>Quynh <em>Vu</em></h1>
+          <p class="hero-sub">
+            Researching continual learning for low-power embedded systems. Making AI adaptive, efficient, and deployable at the resource-constrained edge.
+          </p>
+          <div class="hero-chips">
+            <span class="chip chip-rose">Continual Learning</span>
+            <span class="chip chip-rose">Embedded AI</span>
+            <span class="chip chip-beige">Human Activity Recognition</span>
+            <span class="chip chip-beige">Signal Processing</span>
+            <span class="chip chip-beige">Edge Computing</span>
+          </div>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-dark">View my research →</a>
+            <a href="#contact" class="btn btn-outline">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="photo.jpg" alt="Quynh Vu" class="hero-photo" />
+          <div class="hero-photo-ring"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── ABOUT ── -->
+  <div class="container">
+    <section id="about">
+      <span class="label">About & background</span>
+      <h2>Who I am</h2>
+
+      <div class="award-card">
+        <span class="award-icon">🏆</span>
+        <div>
+          <div class="award-title">Japanese Government Scholarship (MEXT) — 2021–2023</div>
+          <div class="award-desc">Awarded by the Japanese government to outstanding international research students. Supported my Master's studies at Kyushu Institute of Technology, Fukuoka, Japan.</div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <p>I am a PhD student at <strong>Mid Sweden University</strong> in Sundsvall, Sweden, at the STC Research Center under Prof. Sebastian Bader and Prof. Michele Magno. My research develops continual learning techniques for low-power embedded systems — reducing labeled data requirements while enabling autonomous adaptation on resource-constrained edge devices.</p>
+          <p>Previously I completed a Master of Engineering in Human Intelligence System Engineering at <strong>Kyushu Institute of Technology</strong>, Japan (MEXT Scholar), working on transfer learning for human activity recognition in collaboration with Concordia University, Canada.</p>
+          <p>I hold a Bachelor's in Biomedical Engineering from <strong>Ho Chi Minh University of Technology</strong>, Vietnam. I have 11 published papers at IEEE and ACM conferences.</p>
+          <div style="margin-top: 1.75rem;">
+            <a href="mailto:Quyngu2400@miun.se" class="btn btn-outline" style="font-size:0.82rem; border-radius:8px; padding:0.55rem 1.1rem;">Download CV ↓</a>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group">
+            <div class="skill-group-label">Programming</div>
+            <div class="skill-tags">
+              <span class="tag rose">Python</span>
+              <span class="tag rose">Keras</span>
+              <span class="tag rose">TensorFlow</span>
+              <span class="tag warm">NumPy</span>
+              <span class="tag warm">Pandas</span>
+              <span class="tag warm">Scikit-Learn</span>
+              <span class="tag">C/C++</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">Data & Cloud</div>
+            <div class="skill-tags">
+              <span class="tag">SQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">BigQuery</span>
+              <span class="tag">AWS</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">Research focus</div>
+            <div class="skill-tags">
+              <span class="tag warm">Signal Processing</span>
+              <span class="tag warm">Deep Learning</span>
+              <span class="tag warm">Transfer Learning</span>
+              <span class="tag">Data Analysis</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">Soft skills</div>
+            <div class="skill-tags">
+              <span class="tag">Public Speaking</span>
+              <span class="tag">Teamwork</span>
+              <span class="tag">Logical Thinking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Jul 2024<br>— Now</div>
+          <div class="timeline-dot"></div>
+          <div>
+            <h3>PhD Student — Computer &amp; Electrical Engineering</h3>
+            <div class="timeline-place">Mid Sweden University · Sundsvall, Sweden</div>
+            <div class="timeline-desc">Continual learning for low-power embedded systems. Supervised by Prof. Sebastian Bader &amp; Prof. Michele Magno.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Jul 2023<br>— Now</div>
+          <div class="timeline-dot" style="background:var(--beige-deep); box-shadow:0 0 0 2px var(--beige-mid);"></div>
+          <div>
+            <h3>Research Assistant</h3>
+            <div class="timeline-place">STC Research Center · Mid Sweden University</div>
+            <div class="timeline-desc">Developing continual learning with reduced labeled data on edge devices. 11 publications since joining.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Oct 2021<br>— Oct 2023</div>
+          <div class="timeline-dot" style="background:var(--rose-mid); box-shadow:0 0 0 2px #f5dada;"></div>
+          <div>
+            <h3>Master of Engineering — Human Intelligence Systems</h3>
+            <div class="timeline-place">Kyushu Institute of Technology · Fukuoka, Japan</div>
+            <div class="timeline-desc">MEXT Scholar. Transfer learning for HAR, supervised by Prof. Sozo Inoue. Collaboration with Concordia University, Canada.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Aug 2016<br>— Aug 2020</div>
+          <div class="timeline-dot" style="background:var(--beige-mid); box-shadow:0 0 0 2px var(--border);"></div>
+          <div>
+            <h3>Bachelor of Engineering — Biomedical Engineering</h3>
+            <div class="timeline-place">Ho Chi Minh University of Technology · Vietnam</div>
+            <div class="timeline-desc">Final project: Epileptic seizure detection from EEG signals using 1D-CNN, supervised by Nguyen Thi Minh Huong, M.Sc.Eng.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── RESEARCH ── -->
+  <div class="container">
+    <section id="projects">
+      <span class="label">Research & projects</span>
+      <h2>What I work on</h2>
+
+      <div class="projects-grid">
+        <a href="#" class="project-card">
+          <span class="project-badge badge-current">Current · PhD</span>
+          <h3>Continual Learning for Embedded Systems</h3>
+          <p class="project-desc">Reducing labeled data requirements and enabling autonomous model adaptation on resource-constrained IoT edge devices.</p>
+          <div class="project-meta">
+            <span>ContinualLearning</span><span>EdgeAI</span><span>EmbeddedML</span>
+          </div>
+        </a>
+        <a href="#" class="project-card">
+          <span class="project-badge badge-pub">IEEE SAS 2025</span>
+          <h3>Keyword Spotting with Binary Neural Networks</h3>
+          <p class="project-desc">Efficient continual learning in keyword spotting using Binary Neural Networks for ultra-low power devices.</p>
+          <div class="project-meta">
+            <span>BNN</span><span>KeywordSpotting</span><span>IoT</span>
+          </div>
+        </a>
+        <a href="#" class="project-card">
+          <span class="project-badge badge-pub">ABC 2025</span>
+          <h3>ALOHA: Robust HAR via Transfer Learning</h3>
+          <p class="project-desc">Transfer learning model leveraging additional sensor information for robust human activity recognition with fewer inference-time sensors.</p>
+          <div class="project-meta">
+            <span>HAR</span><span>TransferLearning</span><span>Wearables</span>
+          </div>
+        </a>
+        <a href="#" class="project-card">
+          <span class="project-badge badge-past">Bachelor's thesis</span>
+          <h3>Epileptic Seizure Detection via EEG</h3>
+          <p class="project-desc">1D-CNN deep learning applied to EEG signals to classify epileptic seizure status in biomedical laboratory settings.</p>
+          <div class="project-meta">
+            <span>EEG</span><span>1D-CNN</span><span>Biomedical</span>
+          </div>
+        </a>
+      </div>
+
+      <div style="margin-top: 3.5rem;">
+        <span class="label">Selected publications</span>
+        <div class="pub-list" style="margin-top: 1.5rem;">
+          <div class="pub-item">
+            <div class="pub-title">Efficient Continual Learning in Keyword Spotting using Binary Neural Networks</div>
+            <div class="pub-venue"><span class="pub-year">2025</span>IEEE Sensors Applications Symposium (SAS) — with Martinez Rau, Zhang, Tran, Oelmann, Magno &amp; Bader</div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-title">ALOHA: Leveraging Additional Information to Learn Robust Representations for Human Activity Recognition</div>
+            <div class="pub-venue"><span class="pub-year">2025</span>International Conference on Activity and Behavior Computing (ABC) — with Lago, Bader &amp; Inoue</div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-title">Adaptive Noise Resilient Keyword Spotting Using One-Shot Learning</div>
+            <div class="pub-venue"><span class="pub-year">2025</span>IEEE 11th World Forum on Internet of Things (WF-IoT) — with Martinez Rau, Zhang, Oelmann &amp; Bader</div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-title">Improving Noise Robustness of Single Sensor Data in Human Activity Recognition With UMAP and Additional Data</div>
+            <div class="pub-venue"><span class="pub-year">2022</span>ACM International Symposium on Wearable Computers (ISWC) — with Lago &amp; Inoue</div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-title">Toward Recognizing Nursing Activity in Endotracheal Suctioning Using Video-based Pose Estimation</div>
+            <div class="pub-venue"><span class="pub-year">2022</span>International Conference on Activity and Behavior Computing (ABC) — with Ngo, Colley et al.</div>
+          </div>
+          <div class="pub-item" style="border-left-color: var(--border); background: var(--parchment);">
+            <div class="pub-title" style="color:var(--ink-faint); font-weight:400; font-size:0.82rem;">+ 6 more publications at IEEE and ACM venues (2019–2025)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── BLOG ── -->
+  <div class="container">
+    <section id="blog">
+      <span class="label">Writing</span>
+      <h2>Thoughts & notes</h2>
+      <div class="posts">
+        <a href="blog/post1.html" class="post-card">
+          <div class="post-date">Mar<br>2025</div>
+          <div>
+            <div class="post-title">Why continual learning matters for the edge</div>
+            <div class="post-excerpt">Most ML models are trained once and deployed. But what happens when the world changes? My take on why continual learning is the missing piece for real-world embedded AI.</div>
+            <span class="post-tag pt-research">research</span>
+          </div>
+        </a>
+        <a href="blog/post2.html" class="post-card">
+          <div class="post-date">Feb<br>2025</div>
+          <div>
+            <div class="post-title">From Vietnam to Japan to Sweden — a PhD journey</div>
+            <div class="post-excerpt">A personal reflection on navigating three different research cultures, and what I've learned about collaboration, communication, and staying curious.</div>
+            <span class="post-tag pt-thoughts">personal</span>
+          </div>
+        </a>
+        <a href="blog/post3.html" class="post-card">
+          <div class="post-date">Jan<br>2025</div>
+          <div>
+            <div class="post-title">Getting started with TinyML on microcontrollers</div>
+            <div class="post-excerpt">A hands-on tutorial for running a keyword spotting model on a low-power MCU using TensorFlow Lite — no GPU needed, just a small chip and curiosity.</div>
+            <span class="post-tag pt-tutorial">tutorial</span>
+          </div>
+        </a>
+        <a href="blog/post4.html" class="post-card">
+          <div class="post-date">Dec<br>2024</div>
+          <div>
+            <div class="post-title">What sensor data taught me about trust</div>
+            <div class="post-excerpt">Working with noisy, incomplete wearable sensor data is a lot like working with people. You learn to work with imperfection — and appreciate what's there.</div>
+            <span class="post-tag pt-thoughts">reflection</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── CONTACT ── -->
+  <div class="container">
+    <section id="contact" style="padding-bottom: 7rem;">
+      <span class="label">Contact</span>
+      <h2>Let's connect</h2>
+      <p style="max-width: 460px;">Happy to chat about research, collaborations, or ideas at the intersection of AI and embedded systems. Reach out anytime.</p>
+
+      <div class="contact-grid">
+        <a href="mailto:Quyngu2400@miun.se" class="contact-card">
+          <div class="c-icon c-email">
+            <svg width="18" height="18" fill="none" stroke="#b04060" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">Quyngu2400@miun.se</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/quynh-vu-nguyen-phuong-6a3797191/" target="_blank" class="contact-card">
+          <div class="c-icon" style="background:#e8f0fb;">
+            <svg width="18" height="18" fill="#4a70c4" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">Quynh Vu Nguyen Phuong</div>
+          </div>
+        </a>
+        <a href="https://www.miun.se" target="_blank" class="contact-card">
+          <div class="c-icon c-uni">
+            <svg width="18" height="18" fill="none" stroke="#c47070" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Institution</div>
+            <div class="contact-value">Mid Sweden University</div>
+          </div>
+        </a>
+        <a href="https://github.com/QuynhVNP" target="_blank" class="contact-card">
+          <div class="c-icon c-github">
+            <svg width="18" height="18" fill="#5c4e48" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value">QuynhVNP</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-label">Reference</div>
+        <div class="ref-name">Dr. Sebastian Bader, Ph.D.</div>
+        <div class="ref-title">Associate Professor · Dept. of Computer &amp; Electrical Engineering · Mid Sweden University</div>
+        <a href="mailto:Sebastian.Bader@miun.se" class="ref-email">Sebastian.Bader@miun.se</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Nguyen Phuong Quynh Vu · PhD Researcher · Mid Sweden University · Sundsvall, Sweden</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.remove('active'));
+          const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+          if (a) a.classList.add('active');
+        }
+      });
+    }, { threshold: 0.35 });
+    sections.forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
